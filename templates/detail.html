@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}{{game.title}}{% endblock %}
+{% block content %}
+<a class="back" href="/">{{icon('back')}} К каталогу</a>
+<article class="panel detail"><div>
+{% if game.cover_path %}<img class="preview" src="/static/covers/{{game.cover_path}}" alt="Обложка игры">{% endif %}
+<div class="tags">{% for j in game.genres %}<span>{{j}}</span>{% endfor %}</div></div>
+<section><h1>{{game.title}}</h1><p>{{game.description}}</p>
+<dl><dt>Год выпуска в США</dt><dd>{{game.release_year}}</dd><dt>Разработчик</dt><dd>{{game.developer}}</dd><dt>Издатель</dt><dd>{{game.publisher}}</dd></dl>
+<a class="primary" href="/games/{{game.id}}/rom">{{icon('download')}} Скачать ROM</a>
+{% if session.admin %}<a class="back" href="/admin/games/{{game.id}}/edit">Изменить</a>{% endif %}
+{% if not game.rom_path.startswith('upload_') %}<p class="hint"></p>{% endif %}
+</section></article>{% endblock %}

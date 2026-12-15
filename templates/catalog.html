@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="headline"><h1>Каталог игр <small>{{rows|length}}</small></h1><b class="region">GAME BOY &nbsp; / &nbsp; USA &nbsp; / &nbsp; 1989–1999</b></div>
+<form class="filters">
+<label class="search">{{icon('search')}}<input aria-label="Название" name="q" value="{{q}}" placeholder="Поиск по названию"></label>
+{% for field,title in [('genre_id','Все жанры'),('release_year','Все годы'),('developer_id','Разработчики'),('publisher_id','Издатели')] %}
+<select aria-label="{{title}}" name="{{field}}"><option value="">{{title}}</option>
+{% if field=='release_year' %}{% for year in range(1989,2000) %}<option {{'selected' if request.args.get(field)==year|string}}>{{year}}</option>{% endfor %}
+{% else %}{% for item in choices[field] %}<option value="{{item.id}}" {{'selected' if request.args.get(field)==item.id|string}}>{{item.label}}</option>{% endfor %}{% endif %}
+</select>{% endfor %}
+<button class="primary">Найти</button></form>
+{% if request.query_string %}<p><a href="/">× Сбросить фильтры</a></p>{% endif %}
+<div class="cards">{% for g in rows %}
+<a class="card" href="/games/{{g.id}}">
+<div class="art">{% if g.cover_path %}<img src="/static/covers/{{g.cover_path}}" alt="">{% else %}GB{% endif %}<b>{{g.release_year}}</b></div>
+<div class="info"><strong>{{g.title}}</strong>{{icon('arrow')}}<div class="tags">{% for label in g.genres %}<span>{{label}}</span>{% else %}Без жанра{% endfor %}</div></div></a>
+{% else %}<p>Игр по заданным условиям нет. <a href="/">Показать все игры</a></p>{% endfor %}</div>
+{% endblock %}

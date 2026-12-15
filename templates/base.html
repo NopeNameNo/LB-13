@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Каталог игр{% endblock %} · Картридж</title>
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head><body>
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ {
+'search':'M17 17l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+'grid':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'user':'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 0 1 16 0',
+'arrow':'M5 12h14 M13 6l6 6-6 6',
+'edit':'M4 16L17 3l4 4-13 13H4z M14 6l4 4',
+'delete':'M3 6h18 M6 6l1 15h10l1-15 M9 6V3h6v3 M10 10v7 M14 10v7',
+'download':'M12 2v13 M7 10l5 5 5-5 M4 16v5h16v-5',
+'back':'M19 12H5 M11 6l-6 6 6 6'
+}[name] }}"/></svg>
+{%- endmacro %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{csrf}}">{% endmacro %}
+<header><div class="wrap bar">
+<a class="brand" href="/"><svg width="37" height="42" viewBox="0 0 34 40" aria-hidden="true"><g stroke="#191827" stroke-width="2.5"><path fill="#ae95ff" d="M3 2h28v30l-6 6H3z"/><path fill="#dcff78" d="M8 7h18v13H8z"/><path d="M8 29h9m-4.5-4v8"/></g><circle cx="22" cy="30" r="2"/><circle cx="26" cy="26" r="2"/></svg>Картридж</a>
+<nav><a class="{{'active' if not table and request.endpoint!='login'}}" href="/">{{icon('grid')}} Каталог</a><a class="{{'active' if table or request.endpoint=='login'}}" href="/admin/games">{{icon('user')}} Управление</a>
+{% if session.admin %}<form action="/logout" method="post">{{token()}}<button class="link">Выйти</button></form>{% endif %}</nav>
+</div></header>
+<main class="wrap">
+{% for type,msg in get_flashed_messages(with_categories=true) %}<p role="alert" class="notice {{type}}">{{msg}}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap">Game Boy · США · 1989–1999<span>Учебная коллекция</span></footer>
+</body></html>

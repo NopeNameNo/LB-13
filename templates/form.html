@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}{{tables[table]}}{% endblock %}
+{% macro ref(field, title) %}<label>{{title}}<select name="{{field}}" required>
+<option value="">Выберите из списка</option>{% for item in choices[field] %}<option value="{{item.id}}" {{'selected' if form.get(field)|string == item.id|string}}>{{item.label}}</option>{% endfor %}
+</select></label>{% endmacro %}
+{% block content %}
+<div class="{{'editor' if table=='games' else 'narrow'}}"><a href="/admin/{{table}}" class="back">{{icon('back')}} {{tables[table]}}</a>
+<h1>{{'Изменить' if key else 'Добавить'}} {{labels[table]}}</h1>
+<form method="post" enctype="multipart/form-data" class="panel stack">{{token()}}
+{% if table=='games' %}
+<div class="columns"><section class="stack">
+<div class="pair"><label>Название<input name="title" value="{{form.title}}" maxlength="100" required></label>
+<label>Год выпуска в США<input name="release_year" value="{{form.release_year}}" type="number" min="1989" max="1999" required></label></div>
+<div class="pair">{{ref('developer_id','Разработчик')}}{{ref('publisher_id','Издатель')}}</div>
+<label>Описание<textarea name="description" rows="4" maxlength="2000" required>{{form.description}}</textarea></label>
+<fieldset><legend>Жанры</legend>{% for j in choices.genre_id %}<label class="check"><input type="checkbox" name="genres" value="{{j.id}}" {{'checked' if j.id in selected}}>{{j.label}}</label>{% else %}Сначала добавьте жанры в справочник.{% endfor %}</fieldset></section>
+<aside class="stack">
+{% if form.cover_path %}<img class="preview" src="/static/covers/{{form.cover_path}}" alt="Обложка"><label class="check"><input name="remove_cover" type="checkbox">Убрать обложку</label>{% endif %}
+<label>Обложка<input type="file" name="cover" accept="image/png,image/jpeg,image/webp"></label>
+<label>ROM-файл (.gb)<input type="file" name="rom" accept=".gb" {{'required' if not key}}></label>
+{% if form.rom_path %}<span class="hint">Текущий файл · {{form.rom_path}}</span>{% endif %}
+</aside></div>
+{% elif table=='game_genre' %}{{ref('game_id','Игра')}}{{ref('genre_id','Жанр')}}
+{% else %}<label>Название<input name="name" required maxlength="100" value="{{form.name}}"></label>{% endif %}
+<div class="buttons"><button class="primary">Сохранить</button><a href="/admin/{{table}}">Отмена</a></div></form></div>
+{% endblock %}

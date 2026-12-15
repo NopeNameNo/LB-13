@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}{{tables[table]}}{% endblock %}
+{% block content %}
+<div class="tabs">{% for k,v in tables.items() %}<a href="/admin/{{k}}" class="{{'active' if k==table}}">{{v}}</a>{% endfor %}</div>
+<div class="headline"><h1>{{tables[table]}} <small>{{rows|length}}</small></h1>
+<a class="primary" href="/admin/{{table}}/new">＋ Добавить {{labels[table]}}</a></div>
+<div class="scroll"><table><thead><tr>
+{% if table=='games' %}<th>Игра</th><th>Год</th><th>Разработчик</th><th>Издатель</th><th>Жанры</th>
+{% elif table=='game_genre' %}<th>Игра</th><th>Жанр</th>{% else %}<th>Код</th><th>Название</th>{% endif %}<th>Действия</th></tr></thead>
+<tbody>{% for r in rows %}<tr>
+{% if table=='games' %}<td><a href="/games/{{r.id}}">{{r.title}}</a></td><td>{{r.release_year}}</td><td>{{r.developer}}</td><td>{{r.publisher}}</td><td>{{r.genres|join(', ')}}</td>
+{% elif table=='game_genre' %}<td>{{r.title}}</td><td>{{r.name}}</td>{% else %}<td>{{r.id}}</td><td>{{r.name}}</td>{% endif %}
+<td><div class="actions"><a title="Изменить" aria-label="Изменить" href="/admin/{{table}}/{{r.key}}/edit">{{icon('edit')}}</a>
+<form method="post" action="/admin/{{table}}/{{r.key}}/delete" onsubmit="return confirm('Удалить запись?')">{{token()}}<button title="Удалить" aria-label="Удалить">{{icon('delete')}}</button></form></div></td></tr>
+{% else %}<tr><td colspan="6">Записей пока нет.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

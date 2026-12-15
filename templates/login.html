@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Вход{% endblock %}
+{% block content %}<form method="post" class="panel narrow stack">{{token()}}<h1>Управление</h1>
+<label>Пароль администратора<input type="password" name="password" required autofocus></label>
+<button class="primary">Войти</button></form>{% endblock %}
